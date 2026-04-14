@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivan Panchenko – Visitenkarte</title>  <!-- Icons -->  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #ff00cc, #3333ff, #00ffcc, #ff6600);
+      background-size: 400% 400%;
+      animation: gradient 8s ease infinite;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 25px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,255,255,0.4);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      overflow: hidden;
+      border: 3px solid rgba(0,255,255,0.6);
+      box-shadow: 0 0 20px rgba(0,255,255,0.8);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 10px 0 5px;
+      font-size: 24px;
+      text-shadow: 0 0 10px rgba(0,255,255,0.8);
+    }
+
+    p.role {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+      text-decoration: none;
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+      font-size: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: -100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 15px rgba(0,255,255,0.6);
+    }
+
+    .btn i {
+      font-size: 18px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .save {
+      background: linear-gradient(45deg, #00f2fe, #4facfe);
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(0,255,255,0.7);
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  </style></head>
+<body><div class="card">
+  <div class="avatar">
+    <img src="avatar.jpg" alt="Profilbild">
+  </div>  <h1 id="name"></h1>
+  <p class="role">IT-Techniker</p><a id="phone" class="btn"><i class="fa-solid fa-phone"></i> Anrufen</a> <a id="email" class="btn"><i class="fa-solid fa-envelope"></i> E-Mail senden</a> <a id="whatsapp" class="btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp schreiben</a>
+
+<a id="save" class="btn save"><i class="fa-solid fa-download"></i> Kontakt speichern</a>
+
+  <div class="footer">© 2026</div>
+</div><script>
+  const data = {
+    name: "Ivan Panchenko",
+    phone: "+4917630414067",
+    email: "i45010776@gmail.com",
+    whatsapp: "4915120407391"
+  };
+
+  document.getElementById("name").innerText = data.name;
+
+  document.getElementById("phone").href = "tel:" + data.phone;
+  document.getElementById("email").href = "mailto:" + data.email;
+  document.getElementById("whatsapp").href = "https://wa.me/" + data.whatsapp;
+
+  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${data.name}\nTEL:${data.phone}\nEMAIL:${data.email}\nEND:VCARD`;
+
+  document.getElementById("save").href = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+  document.getElementById("save").download = "kontakt.vcf";
+</script></body>
+</html>
